@@ -410,13 +410,13 @@ export interface DonationCause {
   arabicTitle: string;
   amharicTitle?: string;
   description: string;
+  imageUrl?: string;
   arabicDescription?: string;
   amharicDescription?: string;
   targetAmountETB: number;
   raisedAmountETB: number;
   donorsCount: number;
   suggestedAmountsETB: number[];
-  imageUrl?: string;
   badge?: string;
   arabicBadge?: string;
   amharicBadge?: string;

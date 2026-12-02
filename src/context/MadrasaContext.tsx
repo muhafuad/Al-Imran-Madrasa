@@ -644,9 +644,20 @@ export const MadrasaProvider: React.FC<{ children: React.ReactNode }> = ({ child
       const saved = localStorage.getItem(STORAGE_DONATION_CAUSES_KEY);
       if (saved) {
         try {
-          return JSON.parse(saved);
+          const savedCauses:DonationCause[]=JSON.parse(saved);
+
+          const updatedCauses= savedCauses.map((cause) => {
+            const initialCause= INITIAL_DONATION_CAUSES.find((item)=>item.id===cause.id);
+            return{
+              ...initialCause,
+              ...cause,
+              imageUrl: cause.imageUrl || initialCause?.imageUrl || '',
+            } as DonationCause;});
+
+            localStorage.setItem(STORAGE_DONATION_CAUSES_KEY, JSON.stringify(updatedCauses));
+            return updatedCauses;
         } catch (e) {
-          console.error(e);
+          console.error('Failed to load donation causes:',e);
         }
       }
     }
